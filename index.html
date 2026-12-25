@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basquetsos — Cultura, clips y podcast de básquet</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131822;
+      --surface-2: #1a2130;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --orange: #ff6a1a;
+      --cyan: #18d2ff;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 85% 5%, rgba(24, 210, 255, 0.12), transparent 35%),
+        radial-gradient(circle at 10% 15%, rgba(255, 106, 26, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn:hover { border-color: var(--cyan); }
+    .btn-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: #0b0e14;
+      font-weight: 800;
+    }
+
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(24, 210, 255, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(24, 210, 255, 0.35);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--orange);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: center;
+      padding: 28px 0;
+    }
+
+    @media (max-width: 780px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    h1 {
+      margin: 10px 0 12px;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      line-height: 1.12;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin: 0 0 18px;
+      font-size: 1rem;
+    }
+
+    .mascot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .mascot-card img {
+      width: 100%;
+      max-width: 250px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    section { margin-top: 34px; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    h2 { margin: 0; font-size: 1.35rem; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--cyan);
+      color: #0b0e14;
+      border-color: var(--cyan);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--surface-2);
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      color: var(--cyan);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-title { margin: 0; font-size: 1.05rem; }
+    .card-desc { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .plan {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .transfer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .transfer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-weight: 700; }
+
+    footer {
+      margin-top: 44px;
+      padding: 22px 0 36px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .note { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="1000502485.png" alt="Logo oficial de Basquetsos" onerror="this.src='1000457910.png'" />
+        <div>
+          <div class="brand-title">BASQUETSOS</div>
+          <div class="brand-sub">+22K seguidores · El Noti, Huella y Básquetsos Live</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Canales principales">
+        <a class="btn" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="btn" href="https://youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="btn" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="btn" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a class="btn btn-primary" href="#colaborar">Colaborar</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div id="novedad-banner" class="badge-live">
+            <span class="dot"></span>
+            <span id="novedad-texto">Novedad: episodios semanales en Básquetsos Live (Spotify)</span>
+          </div>
+          <h1>Básquet real, clips de cancha y podcast semanal.</h1>
+          <p class="lead">
+            Comunidad digital de básquet en Argentina. Seguí <strong>El Noti</strong>, <strong>Huella</strong>,
+            los clips de cada fecha y los episodios de <strong>Básquetsos Live</strong>.
+          </p>
+          <div class="nav-links">
+            <a class="btn btn-primary" href="#segmentos">Ver segmentos</a>
+            <a class="btn" href="https://wa.me/5491173293170" target="_blank" rel="noopener noreferrer">WhatsApp 1173293170</a>
+          </div>
+          <p class="note" style="margin-top: 12px;">
+            Las novedades de Instagram y TikTok se destacan mediante aviso o enlace directo (sin lectura automática en vivo).
+          </p>
+        </div>
+
+        <div class="mascot-card">
+          <img src="1000457910.png" alt="Mascota Basky de Basquetsos" onerror="this.src='1000502485.png'" />
+          <div class="brand-sub" style="margin-top: 10px;">Basky · Identidad oficial Basquetsos</div>
+        </div>
+      </section>
+
+      <section id="segmentos">
+        <div class="section-head">
+          <h2>Segmentos y últimos envíos</h2>
+          <div class="filters" id="filters"></div>
+        </div>
+        <div class="grid" id="items-grid"></div>
+      </section>
+
+      <section id="colaborar">
+        <div class="section-head">
+          <h2>Planes de colaboración</h2>
+          <span class="note">Aporte directo por transferencia</span>
+        </div>
+
+        <div class="plans">
+          <article class="plan">
+            <div class="meta">Aporte mensual sugerido</div>
+            <h3 style="margin: 0;">Socio Fundador</h3>
+            <div class="price">$8.500</div>
+            <p class="card-desc">Acompañá la continuidad de El Noti, Huella y los clips de cancha.</p>
+            <a class="btn btn-primary" href="#transferencia">Transferir $8.500</a>
+          </article>
+
+          <article class="plan">
+            <div class="meta">Proyecto Estudio Móvil</div>
+            <h3 style="margin: 0;">Socio Protector / Club</h3>
+            <div class="price">$20.000</div>
+            <p class="card-desc">Impulsá coberturas en vivo, entrevistas y el Estudio Móvil de Basquetsos.</p>
+            <a class="btn btn-primary" href="#transferencia">Transferir $20.000</a>
+          </article>
+        </div>
+
+        <div id="transferencia" class="transfer-box" style="margin-top: 16px;">
+          <div class="transfer-row">
+            <div>
+              <div class="note">Alias</div>
+              <div class="mono" id="alias-val">Basquetsos.galicia</div>
+            </div>
+            <button class="btn" type="button" data-copy="alias-val">Copiar alias</button>
+          </div>
+
+          <div class="transfer-row">
+            <div>
+              <div class="note">CBU</div>
+              <div class="mono" id="cbu-val">0070313830004009604011</div>
+            </div>
+            <button class="btn" type="button" data-copy="cbu-val">Copiar CBU</button>
+          </div>
+
+          <div class="note">
+            Enviá tu comprobante por WhatsApp al <a href="https://wa.me/5491173293170" target="_blank" rel="noopener noreferrer"><strong>1173293170</strong></a>
+            o por correo a <a href="mailto:Basquetsos@gmail.com"><strong>Basquetsos@gmail.com</strong></a>.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>Basquetsos · <a href="mailto:Basquetsos@gmail.com">Basquetsos@gmail.com</a></div>
+      <div>WhatsApp: <a href="https://wa.me/5491173293170" target="_blank" rel="noopener noreferrer">1173293170</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const FALLBACK_IMG = "1000457910.png";
+    const FALLBACK_LOGO = "1000502485.png";
+
+    // Reemplazá las URLs y las rutas de image (por ejemplo "img/noti-01.jpg") cuando tengas los archivos reales.
+    const FEATURED_ITEMS = [
+      {
+        title: "El Noti — Resumen de la fecha",
+        category: "El Noti",
+        platform: "Instagram",
+        date: "Semanal",
+        desc: "Lo más relevante del básquet argentino en formato corto.",
+        image: "img/el-noti.jpg",
+        url: "https://instagram.com"
+      },
+      {
+        title: "Huella — Historias y charlas de básquet",
+        category: "Huella",
+        platform: "YouTube",
+        date: "Especiales",
+        desc: "Recorridos, protagonistas y miradas adentro de la pelota naranja.",
+        image: "img/huella.jpg",
+        url: "https://youtube.com"
+      },
+      {
+        title: "Básquetsos Live — Nuevo episodio",
+        category: "Podcast",
+        platform: "Spotify",
+        date: "Cada semana",
+        desc: "Debate, análisis y entrevistas en audio por Spotify.",
+        image: "img/basquetsos-live.jpg",
+        url: "https://open.spotify.com"
+      },
+      {
+        title: "Jugadas y clima de tribuna",
+        category: "Clips",
+        platform: "TikTok",
+        date: "Cancha",
+        desc: "Recortes rápidos para compartir y comentar.",
+        image: "img/clips-tiktok.jpg",
+        url: "https://tiktok.com"
+      }
+    ];
+
+    const categories = ["Todos", ...new Set(FEATURED_ITEMS.map(item => item.category))];
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("items-grid");
+
+    function renderItems(activeCategory = "Todos") {
+      filtersEl.innerHTML = categories.map(cat => `
+        <button class="chip ${cat === activeCategory ? "active" : ""}" type="button" data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join("");
+
+      const visible = activeCategory === "Todos"
+        ? FEATURED_ITEMS
+        : FEATURED_ITEMS.filter(item => item.category === activeCategory);
+
+      gridEl.innerHTML = visible.map(item => `
+        <article class="card">
+          <img
+            class="thumb"
+            src="${item.image}"
+            alt="${item.title}"
+            onerror="this.onerror=null; this.src='${FALLBACK_IMG}' || '${FALLBACK_LOGO}';"
+          />
+          <div class="card-body">
+            <div class="meta">${item.category} · ${item.date}</div>
+            <h3 class="card-title">${item.title}</h3>
+            <p class="card-desc">${item.desc}</p>
+            <a class="btn" href="${item.url}" target="_blank" rel="noopener noreferrer">
+              Abrir en ${item.platform}
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filtersEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      renderItems(btn.dataset.cat);
+    });
+
+    document.querySelectorAll("[data-copy]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        const target = document.getElementById(btn.dataset.copy);
+        if (!target) return;
+        const text = target.textContent.trim();
+        try {
+          await navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = "Copiado";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch {
+          btn.textContent = text;
+        }
+      });
+    });
+
+    // Lectura opcional de novedades.json (si no existe, mantiene el aviso por defecto)
+    fetch("novedades.json", { cache: "no-store" })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => {
+        if (!data || !data.texto) return;
+        const el = document.getElementById("novedad-texto");
+        if (el) el.textContent = data.texto;
+      })
+      .catch(() => {});
+
+    renderItems();
+  </script>
+</body>
+</html>
